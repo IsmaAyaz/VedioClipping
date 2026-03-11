@@ -1,0 +1,104 @@
+.upload-zone {
+  border: 1.5px dashed var(--border-active);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* ambient glow at bottom */
+.upload-zone::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: radial-gradient(ellipse at 50% 110%, rgba(107,89,128,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* subtle grid pattern */
+.upload-zone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,212,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,212,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.upload-zone:hover {
+  border-color: var(--accent-plum);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 40px rgba(107, 89, 128, 0.12), inset 0 0 30px rgba(201, 168, 212, 0.03);
+}
+
+.upload-zone.dragging {
+  border-color: var(--accent-lavender);
+  background: rgba(201, 168, 212, 0.04);
+  box-shadow: 0 0 60px rgba(201, 168, 212, 0.15);
+}
+
+.upload-zone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 52px 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.upload-icon {
+  color: var(--accent-plum);
+  margin-bottom: 4px;
+  filter: drop-shadow(0 0 12px rgba(107,89,128,0.5));
+}
+
+.upload-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.upload-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.browse-btn {
+  margin-top: 8px;
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent-lavender) 0%, var(--accent-mauve) 100%);
+  color: #0f0e17;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  padding: 12px 36px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(201, 168, 212, 0.2);
+}
+
+.browse-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201, 168, 212, 0.35);
+  background: linear-gradient(135deg, #dbbce8 0%, var(--accent-lavender) 100%);
+}
+
+.browse-btn:active { transform: translateY(0); }

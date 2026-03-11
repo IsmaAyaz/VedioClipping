@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-primary:      #0f0e17;
+  --bg-secondary:    #14121f;
+  --bg-card:         #1c1929;
+  --bg-hover:        #221f32;
+  --bg-elevated:     #272438;
+
+  --accent-lavender: #c9a8d4;
+  --accent-mauve:    #9b7faa;
+  --accent-plum:     #6b5980;
+  --accent-navy:     #2d2b4e;
+  --accent-glow:     rgba(201, 168, 212, 0.18);
+
+  --accent:          #c9a8d4;
+  --accent-dim:      #9b7faa;
+  --accent-deep:     #6b5980;
+
+  --text-primary:    #f0eaf8;
+  --text-secondary:  #b8a8cc;
+  --text-muted:      #7a6e90;
+  --text-faint:      #4a4260;
+
+  --border-subtle:   #1f1d30;
+  --border-active:   #332f50;
+  --border-accent:   rgba(201, 168, 212, 0.28);
+
+  --sidebar-width:   240px;
+  --header-height:   48px;
+
+  --font-display:    'Barlow Condensed', sans-serif;
+  --font-mono:       'Space Mono', monospace;
+  --font-body:       'Barlow', sans-serif;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border-active); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-plum); }
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a      { text-decoration: none; color: inherit; }
